@@ -755,41 +755,11 @@ a:hover {
 .post-card {
     min-width: 0;
     overflow: hidden;
-    border: 1px solid #e9e5df;
+    border: 1px solid #e5e5e5;
     border-radius: 10px;
-    background: #f6f2ec;
+    background: #ffffff;
     color: #2d2924;
     transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.post-card:nth-child(6n + 2) {
-    background: #28383b;
-    border-color: #28383b;
-    color: #f5f1e7;
-}
-
-.post-card:nth-child(6n + 3) {
-    background: #e6d9bf;
-    border-color: #e6d9bf;
-    color: #302b25;
-}
-
-.post-card:nth-child(6n + 4) {
-    background: #453648;
-    border-color: #453648;
-    color: #f7f1ef;
-}
-
-.post-card:nth-child(6n + 5) {
-    background: #d7e1d7;
-    border-color: #d7e1d7;
-    color: #26382d;
-}
-
-.post-card:nth-child(6n) {
-    background: #b8624d;
-    border-color: #b8624d;
-    color: #fff8f0;
 }
 
 .post-card:hover,
