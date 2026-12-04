@@ -942,3 +942,48 @@ a:hover {
         transition: none;
     }
 }
+
+/* 首页加宽，桌面三列 */
+.home-page .container {
+    max-width: 1600px;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+.home-page .layout {
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 36px;
+}
+
+.home-page .post-card-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1150px) {
+    .home-page .post-card-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .home-page .container {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .home-page .layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-page .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .home-page .post-card-list {
+        grid-template-columns: 1fr;
+    }
+}

@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:wght@300;400;600&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
     
     <!-- Styles -->
-    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v=20261204b">
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v=20261204c">
     
     <!-- RSS -->
     <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
@@ -29,7 +29,7 @@
   gtag('config', 'G-7YJ16CNV1R');
 </script>
 </head>
-<body>
+<body class="{% if page.layout == 'home' %}home-page{% endif %}">
     <div class="container">
         <div class="layout">
             <!-- 主内容区 -->
