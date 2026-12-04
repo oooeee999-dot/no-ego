@@ -4,19 +4,29 @@ layout: default
 
 <header class="home-heading">
     <div>
-        <p class="home-eyebrow">NO EGO · WRITINGS</p>
+        <p class="home-eyebrow">NO EGO / WRITINGS</p>
         <h1>全部文章</h1>
     </div>
-    <p class="home-count">共 {{ site.posts | size }} 篇 · 按时间从新到旧</p>
+    <p class="home-count">{{ site.posts | size }} 篇 · 往下浏览</p>
 </header>
 
-<div class="post-card-list">
+<div class="post-card-list" id="all-posts">
 {% for post in site.posts %}
 {% assign card_excerpt = post.excerpt | strip_html | strip_newlines | strip %}
 {% if card_excerpt == empty %}
     {% assign card_excerpt = post.content | strip_html | strip_newlines | strip %}
 {% endif %}
 {% assign card_text = post.title | append: ' ' | append: card_excerpt %}
+{% assign card_length = forloop.index0 | modulo: 4 %}
+{% if card_length == 0 %}
+    {% assign excerpt_limit = 145 %}
+{% elsif card_length == 1 %}
+    {% assign excerpt_limit = 90 %}
+{% elsif card_length == 2 %}
+    {% assign excerpt_limit = 170 %}
+{% else %}
+    {% assign excerpt_limit = 115 %}
+{% endif %}
 {% capture card_labels %}
     {% for tag in post.tags limit: 3 %}
         <span class="post-card-tag">{{ tag | escape }}</span>
@@ -33,17 +43,59 @@ layout: default
 {% endcapture %}
 <article class="post-card">
     <a class="post-card-link" href="{{ post.url | relative_url }}" aria-label="阅读《{{ post.title | escape }}》">
-        {% assign labels = card_labels | strip %}
-        {% if labels != empty %}
-        <div class="post-card-labels">{{ card_labels }}</div>
-        {% endif %}
-        <h2 class="post-card-title">{{ post.title | escape }}</h2>
-        <p class="post-card-excerpt">{{ card_excerpt | truncate: 140 | escape }}</p>
+        <div class="pin-card-top">
+            <span>NO EGO <span aria-hidden="true">/</span> {{ forloop.index }}</span>
+            <span class="pin-card-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div class="pin-card-body">
+            <h2 class="post-card-title">{{ post.title | escape }}</h2>
+            <p class="post-card-excerpt">{{ card_excerpt | truncate: excerpt_limit | escape }}</p>
+            {% assign labels = card_labels | strip %}
+            {% if labels != empty %}
+            <div class="post-card-labels">{{ card_labels }}</div>
+            {% endif %}
+        </div>
         <div class="post-card-footer">
             <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
-            <span aria-hidden="true">阅读全文 <span class="post-card-arrow">↗</span></span>
+            <span aria-hidden="true">OPEN ↗</span>
         </div>
     </a>
 </article>
 {% endfor %}
 </div>
+
+<script>
+(function () {
+    var grid = document.getElementById('all-posts');
+    if (!grid || !window.requestAnimationFrame) return;
+    var cards = Array.prototype.slice.call(grid.children);
+    var scheduled = false;
+
+    function layout() {
+        grid.classList.add('is-masonry');
+        var style = window.getComputedStyle(grid);
+        var row = parseFloat(style.gridAutoRows);
+        var gap = parseFloat(style.rowGap);
+        if (!row || isNaN(gap)) return;
+
+        cards.forEach(function (card) {
+            card.style.gridRowEnd = 'auto';
+            var height = card.firstElementChild.getBoundingClientRect().height + 2;
+            card.style.gridRowEnd = 'span ' + Math.ceil((height + gap) / (row + gap));
+        });
+    }
+
+    function schedule() {
+        if (scheduled) return;
+        scheduled = true;
+        window.requestAnimationFrame(function () {
+            scheduled = false;
+            layout();
+        });
+    }
+
+    schedule();
+    window.addEventListener('resize', schedule, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+})();
+</script>

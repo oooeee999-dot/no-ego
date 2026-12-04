@@ -707,22 +707,22 @@ a:hover {
     font-size: 0.85rem;
 }
 
-/* ========== 首页文章卡片 ========== */
+/* ========== 首页文字瀑布流 ========== */
 .home-heading {
     display: flex;
     align-items: end;
     justify-content: space-between;
-    gap: 24px;
-    margin-bottom: 30px;
+    gap: 20px;
+    margin-bottom: 28px;
     padding-bottom: 20px;
     border-bottom: 1px solid var(--color-border);
 }
 
 .home-eyebrow {
     margin-bottom: 5px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
+    font-family: Consolas, 'SFMono-Regular', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
     color: var(--color-text-muted);
 }
 
@@ -742,102 +742,175 @@ a:hover {
 
 .post-card-list {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
+    align-items: start;
+}
+
+.post-card-list.is-masonry {
+    grid-auto-rows: 8px;
+    align-items: stretch;
 }
 
 .post-card {
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    background: #fff;
-    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e9e5df;
+    border-radius: 10px;
+    background: #f6f2ec;
+    color: #2d2924;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.post-card:nth-child(6n + 2) {
+    background: #28383b;
+    border-color: #28383b;
+    color: #f5f1e7;
+}
+
+.post-card:nth-child(6n + 3) {
+    background: #e6d9bf;
+    border-color: #e6d9bf;
+    color: #302b25;
+}
+
+.post-card:nth-child(6n + 4) {
+    background: #453648;
+    border-color: #453648;
+    color: #f7f1ef;
+}
+
+.post-card:nth-child(6n + 5) {
+    background: #d7e1d7;
+    border-color: #d7e1d7;
+    color: #26382d;
+}
+
+.post-card:nth-child(6n) {
+    background: #b8624d;
+    border-color: #b8624d;
+    color: #fff8f0;
 }
 
 .post-card:hover,
 .post-card:focus-within {
-    border-color: #c7c7c7;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.055);
-    transform: translateY(-2px);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(34, 30, 26, 0.15);
 }
 
 .post-card-link {
-    display: block;
-    padding: 25px 28px 20px;
-    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 20px 21px 16px;
+    color: inherit;
 }
 
 .post-card-link:hover {
-    color: var(--color-text);
+    color: inherit;
 }
 
 .post-card-link:focus-visible {
-    outline: 2px solid var(--color-text);
-    outline-offset: 3px;
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+}
+
+.pin-card-top,
+.post-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: Consolas, 'SFMono-Regular', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    opacity: 0.72;
+}
+
+.pin-card-top {
+    padding-bottom: 13px;
+    border-bottom: 1px solid currentColor;
+}
+
+.pin-card-dots {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.pin-card-dots i {
+    width: 4px;
+    height: 4px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+}
+
+.pin-card-dots i:first-child {
+    background: currentColor;
+}
+
+.pin-card-body {
+    padding: 23px 0 21px;
+}
+
+.post-card:nth-child(5n + 1) .pin-card-body {
+    padding-top: 34px;
+    padding-bottom: 32px;
+}
+
+.post-card:nth-child(7n + 3) .pin-card-body {
+    padding-top: 42px;
+    padding-bottom: 38px;
+}
+
+.post-card-title {
+    margin-bottom: 14px;
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.post-card:nth-child(9n + 2) .post-card-title {
+    font-size: 1.6rem;
+}
+
+.post-card-excerpt {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    line-height: 1.75;
+    opacity: 0.78;
 }
 
 .post-card-labels {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 15px;
+    gap: 6px;
+    margin-top: 20px;
 }
 
 .post-card-tag,
 .post-card-keyword {
-    display: inline-block;
-    padding: 3px 9px;
+    padding: 3px 8px;
+    border: 1px solid currentColor;
     border-radius: 3px;
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    line-height: 1.6;
-}
-
-.post-card-tag {
-    background: #eeeae3;
-    color: #62594b;
-}
-
-.post-card-keyword {
-    background: #f4f4f4;
-    color: var(--color-text-light);
-}
-
-.post-card-title {
-    margin-bottom: 11px;
-    font-family: var(--font-serif);
-    font-size: 1.4rem;
-    font-weight: 400;
+    font-family: Consolas, 'SFMono-Regular', monospace;
+    font-size: 0.67rem;
     line-height: 1.5;
 }
 
-.post-card-excerpt {
-    margin-bottom: 22px;
-    font-family: var(--font-serif);
-    font-size: 0.91rem;
-    line-height: 1.85;
-    color: var(--color-text-light);
+.post-card-keyword {
+    opacity: 0.65;
 }
 
 .post-card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    margin-top: auto;
     padding-top: 13px;
-    border-top: 1px solid var(--color-border-light);
-    font-size: 0.78rem;
-    color: var(--color-text-muted);
-}
-
-.post-card-arrow {
-    display: inline-block;
-    margin-left: 3px;
-    font-size: 1rem;
-    transition: transform 0.2s;
-}
-
-.post-card:hover .post-card-arrow,
-.post-card:focus-within .post-card-arrow {
-    transform: translate(2px, -2px);
+    border-top: 1px solid currentColor;
 }
 
 @media (max-width: 600px) {
@@ -850,21 +923,22 @@ a:hover {
     }
 
     .post-card-list {
-        gap: 13px;
+        grid-template-columns: 1fr;
+        gap: 14px;
     }
 
     .post-card-link {
-        padding: 20px 19px 16px;
+        padding: 19px 20px 15px;
     }
 
-    .post-card-title {
-        font-size: 1.2rem;
+    .post-card-title,
+    .post-card:nth-child(9n + 2) .post-card-title {
+        font-size: 1.23rem;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .post-card,
-    .post-card-arrow {
+    .post-card {
         transition: none;
     }
 }
