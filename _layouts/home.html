@@ -2,32 +2,48 @@
 layout: default
 ---
 
-{% for post in paginator.posts %}
-<article class="post">
-    <time class="post-date">{{ post.date | date: "%Y.%m.%d" }}</time>
-    <h2 class="post-title">
-        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    </h2>
-    <div class="post-content">
-        {{ post.content | strip_html | newline_to_br | split: '<br /><br />' | first | truncate: 150 }}
+<header class="home-heading">
+    <div>
+        <p class="home-eyebrow">NO EGO · WRITINGS</p>
+        <h1>全部文章</h1>
     </div>
-    <a href="{{ post.url | relative_url }}" class="read-more">继续阅读 / Read more →</a>
+    <p class="home-count">共 {{ site.posts | size }} 篇 · 按时间从新到旧</p>
+</header>
+
+<div class="post-card-list">
+{% for post in site.posts %}
+{% assign card_excerpt = post.excerpt | strip_html | strip_newlines | strip %}
+{% if card_excerpt == empty %}
+    {% assign card_excerpt = post.content | strip_html | strip_newlines | strip %}
+{% endif %}
+{% assign card_text = post.title | append: ' ' | append: card_excerpt %}
+{% capture card_labels %}
+    {% for tag in post.tags limit: 3 %}
+        <span class="post-card-tag">{{ tag | escape }}</span>
+    {% endfor %}
+    {% assign keyword_count = 0 %}
+    {% for keyword in site.data.card_keywords %}
+        {% if keyword_count < 2 and card_text contains keyword %}
+            {% unless post.tags contains keyword %}
+                <span class="post-card-keyword">{{ keyword | escape }}</span>
+                {% assign keyword_count = keyword_count | plus: 1 %}
+            {% endunless %}
+        {% endif %}
+    {% endfor %}
+{% endcapture %}
+<article class="post-card">
+    <a class="post-card-link" href="{{ post.url | relative_url }}" aria-label="阅读《{{ post.title | escape }}》">
+        {% assign labels = card_labels | strip %}
+        {% if labels != empty %}
+        <div class="post-card-labels">{{ card_labels }}</div>
+        {% endif %}
+        <h2 class="post-card-title">{{ post.title | escape }}</h2>
+        <p class="post-card-excerpt">{{ card_excerpt | truncate: 140 | escape }}</p>
+        <div class="post-card-footer">
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+            <span aria-hidden="true">阅读全文 <span class="post-card-arrow">↗</span></span>
+        </div>
+    </a>
 </article>
 {% endfor %}
-
-<!-- 分页 -->
-{% if paginator.total_pages > 1 %}
-<nav class="pagination">
-    {% if paginator.previous_page %}
-        <a href="{{ paginator.previous_page_path | relative_url }}">← Newer / 更新</a>
-    {% else %}
-        <span class="disabled">← Newer / 更新</span>
-    {% endif %}
-    
-    {% if paginator.next_page %}
-        <a href="{{ paginator.next_page_path | relative_url }}">Older / 更早 →</a>
-    {% else %}
-        <span class="disabled">Older / 更早 →</span>
-    {% endif %}
-</nav>
-{% endif %}
+</div>
