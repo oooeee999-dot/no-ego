@@ -266,6 +266,10 @@ a:hover {
     position: sticky;
     top: 80px;
     height: fit-content;
+    max-height: calc(100vh - 160px);
+    max-height: calc(100dvh - 160px);
+    overflow-y: auto;
+    scrollbar-width: thin;
 }
 
 .sidebar-section {
@@ -460,6 +464,8 @@ a:hover {
     .sidebar {
         position: relative;
         top: 0;
+        max-height: none;
+        overflow-y: visible;
         order: -1;
         margin-bottom: 50px;
         padding-bottom: 40px;
